@@ -24,7 +24,8 @@ async function startServer(port: number): Promise<number> {
 	console.log("Starting Vite Preview Server...")
 
 	// start vite's preview server and use it as webserver
-	const process = spawn("vite", [ "preview", "--port", port.toString() ], {
+	// single command string: passing an args array together with shell: true is deprecated (DEP0190)
+	const process = spawn(`vite preview --port ${port}`, {
 		stdio: "inherit",
 		shell: true
 	})
