@@ -4,12 +4,12 @@ import Paper from "@mui/material/Paper"
 import { useMemo } from "react"
 import { Helmet } from "react-helmet-async"
 import { PostList, usePostIndex } from "../../posts"
-import { useHandyViewport } from "../../util"
+import { LoadingState, useHandyViewport } from "../../util"
 
 
 export default function () {
 	const handy = useHandyViewport()
-	const index = usePostIndex()
+	const { index, error } = usePostIndex()
 	const posts = useMemo(() => index?.slice(0, 3) ?? [], [ index ])
 
 	return (
@@ -20,7 +20,7 @@ export default function () {
 			</Helmet>
 
 			<Box component={Paper} sx={{ padding: handy ? "0.5rem" : "2rem" }}>
-				<PostList posts={posts} />
+				{index ? <PostList posts={posts} /> : <LoadingState error={error} />}
 			</Box>
 		</Container>
 	)

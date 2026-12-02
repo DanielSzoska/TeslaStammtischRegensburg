@@ -5,11 +5,10 @@ import Box from "@mui/material/Box"
 import Card, { CardProps } from "@mui/material/Card"
 import CardContent from "@mui/material/CardContent"
 import CardHeader from "@mui/material/CardHeader"
-import CircularProgress from "@mui/material/CircularProgress"
 import Divider from "@mui/material/Divider"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
-import { formatDate, MarkdownRenderer, useHandyViewport } from "../../util"
+import { formatDate, LoadingState, MarkdownRenderer, useHandyViewport } from "../../util"
 import { usePostContent } from "../hooks"
 import { PostMetadata } from "../types"
 
@@ -19,14 +18,12 @@ type Props = {
 } & Partial<CardProps>
 
 export default function ({ metadata, ...props }: Props) {
-	const content = usePostContent(metadata)
+	const { content, error } = usePostContent(metadata)
 	const handy = useHandyViewport()
 
-	if (!content) {
+	if (content === undefined) {
 		return (
-			<Box sx={{ minHeight: "200px", display: "flex", justifyContent: "center", alignItems: "center" }}>
-				<CircularProgress size={65} />
-			</Box>
+			<LoadingState error={error} />
 		)
 	}
 

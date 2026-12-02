@@ -29,12 +29,20 @@ export default function ({ event, ...props }: Props) {
 		return null
 	}, [ event ])
 
+	// without location or coordinates there is nothing to link to: plain disabled button instead of a Link without target
+	if (!url) {
+		return (
+			<Button variant="contained" color="primary" startIcon={<MapIcon />} disabled {...props}>
+				Google Maps
+			</Button>
+		)
+	}
+
 	return (
 		<Button
 			variant="contained"
 			color="primary"
 			startIcon={<MapIcon />}
-			disabled={!url}
 			component={Link}
 			to={url}
 			target="_blank"

@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography"
 import ICAL from "ical.js"
 import { useMemo } from "react"
 import { Helmet } from "react-helmet-async"
-import { formatDate, useHandyViewport } from "../../util"
+import { formatDateRange, useHandyViewport } from "../../util"
 import GoogleMapsButton from "./GoogleMapsButton"
 import { CalendarSubscribeButton } from "./index"
 
@@ -89,7 +89,7 @@ export default function ({ event }: Props) {
 								<CalendarMonthIcon fontSize="small" />
 
 								<Typography variant="body2">
-									{formatDate(start)} – {formatDate(end)}
+									{formatDateRange(start, end)}
 								</Typography>
 							</Box>
 

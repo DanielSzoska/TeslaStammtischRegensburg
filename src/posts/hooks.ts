@@ -1,33 +1,25 @@
-import { useEffect, useState } from "react"
-import { stripFrontmatter } from "../util"
+import { useMemo } from "react"
+import { stripFrontmatter, useFetchText } from "../util"
 import { PostMetadata, PostMetadataIndex } from "./types"
 
 
-export const usePostIndex = () => {
-	const [ index, setIndex ] = useState<PostMetadataIndex>()
+export const usePostIndex = (): { index?: PostMetadataIndex, error?: Error } => {
+	const { text, error } = useFetchText("/posts/index.json")
 
-	useEffect(() => {
-		fetch("/posts/index.json")
-			.then(response => response.json())
-			.then(json => setIndex(json))
+	return useMemo(() => {
+		if (error || text === undefined) return { error }
 
-		return () => setIndex(undefined)
-	}, [])
-
-	return index
+		try {
+			return { index: JSON.parse(text) }
+		} catch (parseError) {
+			return { error: parseError as Error }
+		}
+	}, [ text, error ])
 }
 
-export const usePostContent = (metadata: PostMetadata) => {
-	const [ content, setContent ] = useState<string>()
+export const usePostContent = (metadata: PostMetadata): { content?: string, error?: Error } => {
+	const { text, error } = useFetchText(`/posts/${metadata.file}`)
+	const content = useMemo(() => text === undefined ? undefined : stripFrontmatter(text), [ text ])
 
-	useEffect(() => {
-		fetch(`/posts/${metadata.file}`)
-			.then(response => response.text())
-			.then(text => stripFrontmatter(text))
-			.then(text => setContent(text))
-
-		return () => setContent(undefined)
-	}, [ metadata.file ])
-
-	return content
+	return { content, error }
 }
