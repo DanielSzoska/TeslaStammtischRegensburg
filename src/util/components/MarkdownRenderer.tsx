@@ -23,8 +23,9 @@ export default function ({ markdown }: Props) {
 				"& h4": { fontSize: "1.2rem", fontWeight: "bold", mt: 2 },
 				"& h5": { fontSize: "1.1rem", fontWeight: "bold", mt: 2 },
 				"& p": { mt: 1 },
-				"& pre": { bgcolor: "#f6f8fa", p: 2, borderRadius: 2, overflowX: "auto" },
-				"& code": { fontFamily: "monospace", bgcolor: "#f0f0f0", px: 0.5 },
+				"& pre": { bgcolor: "#121212", p: 2, borderRadius: 2, overflowX: "auto" },
+				"& code": { fontFamily: "monospace", bgcolor: "rgba(255, 255, 255, 0.08)", px: 0.5, borderRadius: 1 },
+				"& pre code": { bgcolor: "transparent", px: 0 },
 				"& li": { mt: 1 }
 			}}
 		>

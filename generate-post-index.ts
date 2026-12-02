@@ -62,7 +62,7 @@ for (const file of files) {
 		file,
 		title,
 		description,
-		slug: encodeURIComponent(slug),
+		slug,
 		author,
 		created,
 		updated
@@ -96,7 +96,7 @@ function generateSitemapEntry(post: PostMetadata): string {
 	const month = String(date.getUTCMonth() + 1).padStart(2, "0")
 
 	return `  <url>
-    <loc>https://tesla-stammtisch-regensburg.de/beitraege/${year}/${month}/${post.slug}</loc>
+    <loc>https://tesla-stammtisch-regensburg.de/beitraege/${year}/${month}/${encodeURIComponent(post.slug)}</loc>
     <lastmod>${post.updated ?? post.created}</lastmod>
   </url>`
 }

@@ -100,7 +100,8 @@ async function save(html: string, file: string) {
 			const url = `http://localhost:${VITE_PREVIEW_PORT}/beitraege/${year}/${month}/${encodedSlug}`
 
 			const html = await render(url, context, true)
-			const outPath = path.join(OUTPUT_DIR, "beitraege", `${year}`, `${month}`, `${encodedSlug}`, "index.html")
+			// Apache's .htaccess rewrite checks the URL-decoded path on disk, so the folder uses the raw slug
+			const outPath = path.join(OUTPUT_DIR, "beitraege", `${year}`, `${month}`, post.slug, "index.html")
 
 			await save(html, outPath)
 		}

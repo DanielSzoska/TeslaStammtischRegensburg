@@ -4,10 +4,12 @@ export function formatDate(date: Date, time = false) {
 		day: "2-digit",
 		month: "2-digit",
 		year: "numeric",
+		// fixed zone: post dates are parsed as UTC midnight and must not shift a day for visitors west of UTC
+		timeZone: "Europe/Berlin",
 		...(time && { hour: "2-digit", minute: "2-digit" })
 	}
 
-	return date.toLocaleString(undefined, options)
+	return date.toLocaleString("de-DE", options)
 }
 
 export function stripFrontmatter(markdown: string): string {

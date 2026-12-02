@@ -13,6 +13,7 @@ import { Link } from "react-router"
 
 
 const CALENDAR_URL = "webcal://tesla-stammtisch-regensburg.de/download/termine.ics"
+const CALENDAR_NAME = "Tesla Stammtisch Regensburg"
 
 export default function () {
 	const [ anchor, setAnchor ] = useState<null | HTMLElement>(null)
@@ -85,7 +86,7 @@ export default function () {
 
 				<MenuItem
 					component={Link}
-					to={`https://calendar.google.com/calendar/r?cid=${CALENDAR_URL}`}
+					to={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(CALENDAR_URL)}`}
 					target="_blank"
 					onClick={handleClose}
 					disableRipple
@@ -101,7 +102,7 @@ export default function () {
 
 				<MenuItem
 					component={Link}
-					to={`https://outlook.office.com/calendar/0/addfromweb?url=${CALENDAR_URL}&name=Tesla Stammtisch Regensburg`}
+					to={`https://outlook.office.com/calendar/0/addfromweb?url=${encodeURIComponent(CALENDAR_URL)}&name=${encodeURIComponent(CALENDAR_NAME)}`}
 					target="_blank"
 					onClick={handleClose}
 					disableRipple

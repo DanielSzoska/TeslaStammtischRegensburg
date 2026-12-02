@@ -27,7 +27,7 @@ export const usePostContent = (metadata: PostMetadata) => {
 			.then(text => setContent(text))
 
 		return () => setContent(undefined)
-	}, [])
+	}, [ metadata.file ])
 
 	return content
 }

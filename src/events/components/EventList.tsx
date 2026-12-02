@@ -43,7 +43,7 @@ export default function ({ file }: Props) {
 	return (
 		<Stack spacing={3}>
 			{(futureEvents?.map(event => (
-				<Event event={event} />
+				<Event key={event.uid} event={event} />
 			)))}
 		</Stack>
 	)
