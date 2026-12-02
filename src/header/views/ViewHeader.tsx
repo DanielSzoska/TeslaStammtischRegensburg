@@ -5,6 +5,7 @@ import Toolbar from "@mui/material/Toolbar"
 import Typography from "@mui/material/Typography"
 import { Link } from "react-router"
 import { useHandyViewport, useTabletViewport } from "../../util"
+import { NavGap } from "../components"
 
 
 export default function () {
@@ -48,6 +49,8 @@ export default function () {
 						</Button>
 					</Stack>
 				</Toolbar>
+
+				<NavGap />
 			</AppBar>
 		</>
 	)
