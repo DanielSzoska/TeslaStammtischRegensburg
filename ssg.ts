@@ -1,7 +1,7 @@
 import { spawn } from "child_process"
 import fs from "fs"
 import path from "path"
-import { BrowserContext, BrowserContextOptions, chromium, devices } from "playwright"
+import { type BrowserContext, type BrowserContextOptions, chromium, devices } from "playwright"
 import prettier from "prettier"
 import treeKill from "tree-kill"
 
