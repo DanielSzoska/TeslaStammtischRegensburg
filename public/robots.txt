@@ -1,3 +1,4 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
+Allow: /
 Sitemap: https://tesla-stammtisch-regensburg.de/sitemaps/index.xml

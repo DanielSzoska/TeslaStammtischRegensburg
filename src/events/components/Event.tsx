@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography"
 import ICAL from "ical.js"
 import { useMemo } from "react"
 import { Helmet } from "react-helmet-async"
-import { formatDate, useHandyViewport } from "../../util"
+import { formatDateRange, useHandyViewport } from "../../util"
 import GoogleMapsButton from "./GoogleMapsButton"
 import { CalendarSubscribeButton } from "./index"
 
@@ -85,19 +85,19 @@ export default function ({ event }: Props) {
 					title={event.summary}
 					subheader={(
 						<Stack spacing={1}>
-							<Box display="flex" alignItems="center" gap={1}>
+							<Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
 								<CalendarMonthIcon fontSize="small" />
 
 								<Typography variant="body2">
-									{formatDate(start)} – {formatDate(end)}
+									{formatDateRange(start, end)}
 								</Typography>
 							</Box>
 
 							{event.location && (
-								<Box display="flex" alignItems={handy ? "start" : "center"} gap={1}>
+								<Box sx={{ display: "flex", gap: 1, alignItems: handy ? "start" : "center" }}>
 									<RoomIcon fontSize="small" />
 
-									<Typography variant="body2" whiteSpace={handy ? "pre-wrap" : "nowrap"}>
+									<Typography variant="body2" sx={{ whiteSpace: handy ? "pre-wrap" : "nowrap" }}>
 										{handy ? event.location : event.location.replaceAll(/(\r\n|\r|\n)/g, ", ")}
 									</Typography>
 								</Box>
@@ -108,14 +108,14 @@ export default function ({ event }: Props) {
 
 				<CardContent>
 					{event.description && (
-						<Typography variant="body2" sx={{ mb: 2 }} whiteSpace="pre-wrap">
+						<Typography variant="body2" sx={{ mb: 2, whiteSpace: "pre-wrap" }}>
 							{event.description}
 						</Typography>
 					)}
 				</CardContent>
 
 				<CardActions>
-					<Stack width="100%" spacing={1} direction={handy ? "column" : "row"} justifyContent="space-between">
+					<Stack spacing={1} direction={handy ? "column" : "row"} sx={{ width: "100%", justifyContent: "space-between" }}>
 						<CalendarSubscribeButton />
 						<GoogleMapsButton event={event} />
 					</Stack>

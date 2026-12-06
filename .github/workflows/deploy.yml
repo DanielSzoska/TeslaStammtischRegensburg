@@ -3,6 +3,12 @@ name: Deployment
 on:
   push:
     branches: [ release ]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be uploaded/deleted"
+        type: boolean
+        default: true
 
 concurrency:
   group: "deploy"
@@ -11,39 +17,65 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-      
+        uses: actions/checkout@v7
+
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      
+        uses: pnpm/action-setup@v6
+
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: '26'
           cache: 'pnpm'
-      
+
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright
         run: pnpm exec playwright install
-      
+
       - name: Build Project
         run: pnpm build
-      
+
+      # The web host (Hetzner webhosting, ProFTPD mod_sftp) allows SFTP only, no shell commands.
+      # The CI account lands in the hosting home directory (.ssh, www_logs, public_html, ...):
+      # never mirror to "/", that would delete them. lftp mirrors dist/ into public_html/, uploads dotfiles
+      # such as .htaccess, and deletes remote files that are no longer part of the build.
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      # Host keys of www95.your-server.de; "*" matches whatever name SFTP_SERVER uses.
+      - name: Set up SSH key and pinned host keys
+        env:
+          SFTP_SSH_KEY: ${{ secrets.SFTP_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SFTP_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          cat >> ~/.ssh/known_hosts <<'EOF'
+          * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEZALLMYQ2n4XhrHID9ls+AT2ijz8CJH5FGEB5oGV07l
+          * ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQEAtpTu2NAFvprjgK2tySCtENidY0UDhW1voQWl5A19KftlvbgARejMc4Fziq/nuOu25wsgx1LUmchfhGe58aHRcPkKiFrt2u75adYXrPlcf7J0M2QBxgdAXTUBTyJXO60xw2hfp3p95gCxAbYKCX1N0V0ZSd46MJf0ss7nn8fFgH950cMAevE8LyfJGzaVWwhQezCwhVyVHknopA98y20DUYD7ds4gX3OWkYNQMtFALNfUnbQvgl7tfM2o2jnEvmkR4rBI1zwp+UgonL8Gcz6w8Urfjiho9ewH4YI+68tSCiHIwzNYupcI7YBH19mFVYvd48OHtShn0FmpX7ZVD2/3AQ==
+          EOF
+
       - name: Deploy via SFTP
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
-        with:
-          username: ${{ secrets.SFTP_USERNAME }}
-          server: ${{ secrets.SFTP_SERVER }}
-          port: 22
-          ssh_private_key: ${{ secrets.SFTP_SSH_KEY }}
-          local_path: './dist/*'
-          remote_path: '/'
-          sftp_only: true
-          delete_remote_files: true
+        env:
+          SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          lftp <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 30
+          set sftp:connect-program "ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          open -u "$SFTP_USERNAME," "sftp://$SFTP_SERVER"
+          mirror --reverse --delete --verbose $DRY_RUN --parallel=4 --exclude-glob .well-known/acme-challenge/ dist/ public_html/
+          EOF
+
+      # Runs before the actions' post steps, so they never see the key.
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

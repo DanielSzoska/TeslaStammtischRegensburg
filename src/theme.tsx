@@ -4,6 +4,8 @@ import { createTheme, ThemeOptions, ThemeProvider } from "@mui/material/styles"
 import { PropsWithChildren } from "react"
 
 
+export const PAGE_BACKGROUND = `image-set(url("/background.avif") type("image/avif"), url("/background.webp") type("image/webp"), url("/background.jpg") type("image/jpeg"))`
+
 const options: ThemeOptions = {
 	palette: {
 		mode: "dark",
@@ -27,6 +29,14 @@ const options: ThemeOptions = {
 	components: {
 		MuiCssBaseline: {
 			styleOverrides: {
+				// Page background look and the gap below the sticky nav (see header NavGap); seasonal decorations override these
+				":root": {
+					"--page-bg-color": "#ffffff",
+					"--page-bg-opacity": "0.4",
+					"--page-bg-filter": "none",
+					"--nav-clearance": "24px",
+					"--nav-fade": "24px"
+				},
 				html: {
 					height: "100vh !important",
 					width: "100vw !important",
@@ -38,7 +48,7 @@ const options: ThemeOptions = {
 					width: "100vw !important",
 					overflowX: "hidden",
 					overflowY: "auto !important",
-					backgroundColor: "#ffffff !important",
+					backgroundColor: "var(--page-bg-color) !important",
 					"&::before": {
 						zIndex: -1000,
 						content: `""`,
@@ -53,7 +63,8 @@ const options: ThemeOptions = {
 						backgroundAttachment: "fixed",
 						backgroundPosition: "center center",
 						backgroundSize: "cover",
-						opacity: 0.4,
+						opacity: "var(--page-bg-opacity)",
+						filter: "var(--page-bg-filter)",
 						top: 0,
 						bottom: 0,
 						left: 0,
@@ -74,7 +85,7 @@ const options: ThemeOptions = {
 				},
 				"#content": {
 					flex: 1,
-					paddingTop: "40px !important",
+					paddingTop: "calc(var(--nav-clearance) + var(--nav-fade)) !important",
 					paddingBottom: "40px !important"
 				},
 				img: {

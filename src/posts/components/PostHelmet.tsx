@@ -47,24 +47,18 @@ function formatStructuredDataBreadcrumbs(post: PostMetadata) {
 			{
 				"@type": "ListItem",
 				"position": 1,
-				"name": "Beiträge",
-				"item": "https://tesla-stammtisch-regensburg.de/beitraege"
-			},
-			{
-				"@type": "ListItem",
-				"position": 2,
 				"name": `Beiträge ${year}`,
 				"item": `https://tesla-stammtisch-regensburg.de/beitraege/${year}`
 			},
 			{
 				"@type": "ListItem",
-				"position": 3,
+				"position": 2,
 				"name": `Beiträge ${monthName} ${year}`,
 				"item": `https://tesla-stammtisch-regensburg.de/beitraege/${year}/${month}`
 			},
 			{
 				"@type": "ListItem",
-				"position": 4,
+				"position": 3,
 				"name": post.title,
 				"item": `https://tesla-stammtisch-regensburg.de/beitraege/${year}/${month}/${encodedSlug}`
 			}

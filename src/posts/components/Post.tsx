@@ -5,11 +5,10 @@ import Box from "@mui/material/Box"
 import Card, { CardProps } from "@mui/material/Card"
 import CardContent from "@mui/material/CardContent"
 import CardHeader from "@mui/material/CardHeader"
-import CircularProgress from "@mui/material/CircularProgress"
 import Divider from "@mui/material/Divider"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
-import { formatDate, MarkdownRenderer, useHandyViewport } from "../../util"
+import { formatDate, LoadingState, MarkdownRenderer, useHandyViewport } from "../../util"
 import { usePostContent } from "../hooks"
 import { PostMetadata } from "../types"
 
@@ -19,14 +18,12 @@ type Props = {
 } & Partial<CardProps>
 
 export default function ({ metadata, ...props }: Props) {
-	const content = usePostContent(metadata)
+	const { content, error } = usePostContent(metadata)
 	const handy = useHandyViewport()
 
-	if (!content) {
+	if (content === undefined) {
 		return (
-			<Box sx={{ minHeight: "200px", display: "flex", justifyContent: "center", alignItems: "center" }}>
-				<CircularProgress size={65} />
-			</Box>
+			<LoadingState error={error} />
 		)
 	}
 
@@ -37,15 +34,15 @@ export default function ({ metadata, ...props }: Props) {
 				subheader={(
 					<Stack spacing={3} component="span" data-nosnippet>
 						<Stack spacing={1}>
-							<Box display="flex" alignItems={handy ? "start" : "center"} gap={1}>
+							<Box sx={{ display: "flex", gap: 1, alignItems: handy ? "start" : "center" }}>
 								<PersonIcon fontSize="small" />
 
-								<Typography variant="body2" whiteSpace={handy ? "pre-wrap" : "nowrap"}>
+								<Typography variant="body2" sx={{ whiteSpace: handy ? "pre-wrap" : "nowrap" }}>
 									{metadata.author}
 								</Typography>
 							</Box>
 
-							<Box display="flex" alignItems="center" gap={1}>
+							<Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
 								<CalendarMonthIcon fontSize="small" />
 
 								<Typography variant="body2">
@@ -54,7 +51,7 @@ export default function ({ metadata, ...props }: Props) {
 							</Box>
 
 							{metadata.updated && metadata.updated !== metadata.created && (
-								<Box display="flex" alignItems="center" gap={1}>
+								<Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
 									<EditCalendarIcon fontSize="small" />
 
 									<Typography variant="body2">

@@ -16,6 +16,9 @@ registerSW({
 	}
 })
 
+// Static fallbacks from index.html (marked data-rh) would otherwise sit next to the tags Helmet renders
+document.head.querySelectorAll("[data-rh]").forEach(element => element.remove())
+
 const container = document.getElementById("root")!
 const root = createRoot(container)
 
@@ -26,7 +29,10 @@ root.render(
 				titleTemplate="%s | Tesla Stammtisch Regensburg"
 				htmlAttributes={{ lang: "de" }}
 				titleAttributes={{ lang: "de" }}
-			/>
+				defaultTitle="Tesla Stammtisch Regensburg"
+			>
+				<meta name="description" content="Der Regensburger Tesla Stammtisch" />
+			</Helmet>
 
 			<Router />
 		</HelmetProvider>

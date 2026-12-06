@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box"
-import { Outlet } from "react-router-dom"
+import { Outlet } from "react-router"
 import { ViewHeader } from "./header"
+import { SeasonalDecorations } from "./seasonal"
 import ThemeProvider from "./theme"
 
 
@@ -12,6 +13,8 @@ export function DefaultLayout() {
 			<Box id="content">
 				<Outlet />
 			</Box>
+
+			<SeasonalDecorations />
 		</ThemeProvider>
 	)
 }

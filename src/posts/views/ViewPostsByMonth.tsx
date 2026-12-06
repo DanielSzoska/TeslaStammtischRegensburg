@@ -5,7 +5,7 @@ import { useMemo } from "react"
 import { Helmet } from "react-helmet-async"
 import { useParams } from "react-router"
 import { ViewNotFound } from "../../404"
-import { isValidMonth, isValidYear, useHandyViewport } from "../../util"
+import { isValidMonth, isValidYear, LoadingState, useHandyViewport } from "../../util"
 import { PostList } from "../components"
 import { usePostIndex } from "../hooks"
 
@@ -13,7 +13,7 @@ import { usePostIndex } from "../hooks"
 export default function () {
 	const handy = useHandyViewport()
 	const { year, month } = useParams()
-	const index = usePostIndex()
+	const { index, error } = usePostIndex()
 
 	const posts = useMemo(() => {
 		if (isValidYear(year) && isValidMonth(month)) {
@@ -40,7 +40,13 @@ export default function () {
 	}
 
 	if (!index || !posts) {
-		return null
+		return (
+			<Container maxWidth="lg">
+				<Box component={Paper} sx={{ padding: handy ? "0.5rem" : "2rem" }}>
+					<LoadingState error={error} />
+				</Box>
+			</Container>
+		)
 	}
 
 	if (posts.length === 0) {
@@ -55,11 +61,11 @@ export default function () {
 		<>
 			<Helmet>
 				<title>Beiträge {monthName} {year}</title>
-				<link rel="canonical" href={`https://tesla-stammtisch-regensburg.de/beitraege/${year}/${month}}`} />
+				<link rel="canonical" href={`https://tesla-stammtisch-regensburg.de/beitraege/${year}/${month}`} />
 			</Helmet>
 
 			<Container maxWidth="lg">
-				<Box component={Paper} padding={handy ? "0.5rem" : "2rem"}>
+				<Box component={Paper} sx={{ padding: handy ? "0.5rem" : "2rem" }}>
 					<PostList posts={posts} />
 				</Box>
 			</Container>
