@@ -380,4 +380,256 @@ DESCRIPTION:Morgen Stammtisch
 ACTION:DISPLAY
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-januar-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:76. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nJanuar 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270108T180000
+DTEND;TZID=Europe/Berlin:20270108T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-februar-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:77. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nFebruar 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270205T180000
+DTEND;TZID=Europe/Berlin:20270205T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-maerz-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:78. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nMärz 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270305T180000
+DTEND;TZID=Europe/Berlin:20270305T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-april-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:79. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nApril 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270402T180000
+DTEND;TZID=Europe/Berlin:20270402T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-mai-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:80. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nMai 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270507T180000
+DTEND;TZID=Europe/Berlin:20270507T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-juni-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:81. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nJuni 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270604T180000
+DTEND;TZID=Europe/Berlin:20270604T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-juli-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:82. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nJuli 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270709T180000
+DTEND;TZID=Europe/Berlin:20270709T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-august-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:83. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nAugust 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270806T180000
+DTEND;TZID=Europe/Berlin:20270806T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-september-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:84. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nSeptember 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20270903T180000
+DTEND;TZID=Europe/Berlin:20270903T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-oktober-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:85. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nOktober 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20271001T180000
+DTEND;TZID=Europe/Berlin:20271001T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-november-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:86. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nNovember 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20271105T180000
+DTEND;TZID=Europe/Berlin:20271105T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stammtisch-dezember-2027@tesla-stammtisch-regensburg.de
+DTSTAMP:20261206T120000Z
+SUMMARY:87. Tesla Stammtisch
+DESCRIPTION:Monatlicher Stammtisch\nDezember 2027
+LOCATION:Restaurant Meilenstein\nJunkersstraße 3\n93055 Regensburg\nDeutschland
+GEO:48.9950241;12.1506653
+ORGANIZER;CN=Tesla Stammtisch:mailto:info@tesla-stammtisch-regensburg.de
+DTSTART;TZID=Europe/Berlin:20271203T180000
+DTEND;TZID=Europe/Berlin:20271203T220000
+BEGIN:VALARM
+TRIGGER:-P4D
+DESCRIPTION:Diese Woche wieder Stammtisch
+ACTION:DISPLAY
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Morgen Stammtisch
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
 END:VCALENDAR
