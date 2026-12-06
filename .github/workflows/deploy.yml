@@ -74,3 +74,8 @@ jobs:
           open -u "$SFTP_USERNAME," "sftp://$SFTP_SERVER"
           mirror --reverse --delete --verbose $DRY_RUN --parallel=4 --exclude-glob .well-known/ dist/ public_html/
           EOF
+
+      # Runs before the actions' post steps, so they never see the key.
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
