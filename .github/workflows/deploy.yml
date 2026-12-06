@@ -41,7 +41,8 @@ jobs:
         run: pnpm build
 
       # The web host (Hetzner webhosting, ProFTPD mod_sftp) allows SFTP only, no shell commands.
-      # lftp mirrors dist/ into the account root (the document root), uploads dotfiles
+      # The CI account lands in the hosting home directory (.ssh, www_logs, public_html, ...):
+      # never mirror to "/", that would delete them. lftp mirrors dist/ into public_html/, uploads dotfiles
       # such as .htaccess, and deletes remote files that are no longer part of the build.
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
@@ -71,5 +72,5 @@ jobs:
           set net:timeout 30
           set sftp:connect-program "ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
           open -u "$SFTP_USERNAME," "sftp://$SFTP_SERVER"
-          mirror --reverse --delete --verbose $DRY_RUN --parallel=4 --exclude-glob .well-known/ dist/ /
+          mirror --reverse --delete --verbose $DRY_RUN --parallel=4 --exclude-glob .well-known/ dist/ public_html/
           EOF
