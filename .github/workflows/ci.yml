@@ -30,7 +30,7 @@ jobs:
         run: pnpm lint
 
       - name: Install Playwright
-        run: pnpm exec playwright install
+        run: pnpm exec playwright install chromium
       
       - name: Build Project
         run: pnpm build

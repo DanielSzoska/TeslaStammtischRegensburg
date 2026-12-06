@@ -1,7 +1,7 @@
 {
   "name": "tesla-stammtisch-regensburg",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "packageManager": "pnpm@12.25.1",
   "engines": {
@@ -13,8 +13,8 @@
     "build": "tsc && pnpm generate:post-index && pwa-assets-generator && vite build && pnpm generate:static-pages",
     "lint": "eslint src --report-unused-disable-directives --max-warnings 0",
     "preview": "pnpm build && vite preview",
-    "generate:post-index": "pnpm dlx tsx generate-post-index.ts",
-    "generate:static-pages": "pnpm dlx tsx ssg.ts"
+    "generate:post-index": "node generate-post-index.ts",
+    "generate:static-pages": "node ssg.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
